@@ -1,0 +1,709 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    color: #252B8B;
+    background:
+      radial-gradient(circle at 16% 8%, rgba(255, 255, 255, 0.88), transparent 30%),
+      radial-gradient(circle at 82% 12%, rgba(30, 155, 99, 0.18), transparent 26%),
+      linear-gradient(90deg, rgba(37, 43, 139, 0.055) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(37, 43, 139, 0.05) 1px, transparent 1px),
+      #B7E3D4;
+    background-size: auto, auto, 48px 48px, 48px 48px, auto;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    @apply outline-none focus-visible:ring-4 focus-visible:ring-accentred/25 focus-visible:ring-offset-2 focus-visible:ring-offset-softmint;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply min-h-screen overflow-x-hidden;
+  }
+
+  .container-industrial {
+    @apply mx-auto w-[min(1220px,calc(100%-32px))];
+  }
+
+  .red-rule {
+    @apply relative pb-3;
+  }
+
+  .red-rule::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-[3px] w-16 rounded-full bg-accentred;
+  }
+
+  .industrial-card {
+    @apply relative overflow-hidden rounded-[1.35rem] border border-white/70 bg-white/[0.78] p-7 shadow-premium backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-bluebrand/20 hover:bg-white hover:shadow-[0_26px_72px_rgba(37,43,139,0.15)];
+  }
+
+  .industrial-card::after {
+    content: "";
+    @apply absolute left-7 top-0 h-1 w-20 rounded-full bg-accentred;
+  }
+
+  .industrial-card::before {
+    content: "";
+    @apply absolute -right-12 -top-12 h-36 w-36 rounded-full border-[16px] border-dashed border-bluebrand/[0.07];
+  }
+
+  .industrial-input {
+    @apply w-full rounded-xl border border-bluebrand/15 bg-softmint/80 px-4 py-3.5 text-bluebrand outline-none transition focus:border-accentred focus:bg-white focus:ring-4 focus:ring-accentred/15;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-bluebrand bg-bluebrand px-6 font-black uppercase text-white shadow-hardred transition duration-300 hover:-translate-y-0.5 hover:border-accentred hover:bg-accentred hover:shadow-[0_18px_38px_rgba(217,68,68,0.22)];
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-bluebrand/20 bg-white/85 px-6 font-black uppercase text-bluebrand shadow-premium backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-accentred hover:bg-white hover:text-accentred;
+  }
+
+  .btn-quote-header {
+    @apply inline-flex h-11 min-w-32 items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-bluebrand bg-bluebrand px-4 text-[12px] font-black uppercase tracking-[0.08em] text-white shadow-[0_16px_32px_rgba(37,43,139,0.20)] transition duration-300 hover:-translate-y-0.5 hover:border-accentred hover:bg-accentred hover:shadow-[0_18px_36px_rgba(217,68,68,0.22)];
+  }
+
+  .btn-header-control {
+    @apply inline-flex h-11 min-w-20 items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-bluebrand/15 bg-white/90 px-4 text-[12px] font-black uppercase tracking-[0.08em] text-bluebrand shadow-premium transition hover:border-accentred hover:text-accentred;
+  }
+
+  .metal-panel {
+    @apply rounded-[1.5rem] border border-white/15 bg-[radial-gradient(circle_at_85%_10%,rgba(183,227,212,0.18),transparent_30%),linear-gradient(135deg,rgba(37,43,139,0.98),rgba(30,155,99,0.76))] text-white shadow-industrial;
+  }
+
+  .gear-mark {
+    @apply relative grid place-items-center rounded-full border-[18px] border-bluebrand bg-mint shadow-[0_30px_70px_rgba(37,43,139,0.26)];
+  }
+
+  .gear-mark::before {
+    content: "";
+    @apply absolute -inset-8 rounded-full border-[10px] border-dashed border-geargreen;
+  }
+
+  .blueprint-surface {
+    background-image:
+      linear-gradient(rgba(37, 43, 139, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 43, 139, 0.055) 1px, transparent 1px),
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.9), transparent 30%);
+    background-size: 36px 36px, 36px 36px, auto;
+  }
+
+  .gearbox-model-shell {
+    @apply relative h-full w-full cursor-grab overflow-hidden rounded-[2rem] border border-white/80 bg-[radial-gradient(circle_at_50%_42%,rgba(255,255,255,0.96),rgba(183,227,212,0.58)_34%,rgba(37,43,139,0.14)_72%,rgba(255,255,255,0.22))] shadow-[0_34px_95px_rgba(37,43,139,0.24)] backdrop-blur-xl;
+  }
+
+  .gearbox-model-shell:active {
+    @apply cursor-grabbing;
+  }
+
+  .gearbox-model-shell::before {
+    content: "";
+    @apply absolute inset-x-8 top-7 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent;
+  }
+
+  .gearbox-model-shell::after {
+    content: "";
+    @apply absolute bottom-9 left-1/2 h-12 w-[68%] -translate-x-1/2 rounded-[50%] bg-bluebrand/20 blur-xl;
+  }
+
+  .gearbox-model-shell canvas {
+    @apply relative z-10 h-full w-full;
+  }
+
+  .premium-kicker {
+    @apply red-rule text-sm font-black uppercase tracking-[0.18em] text-accentred;
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .proof-pill {
+    @apply rounded-2xl border border-white/80 bg-white/80 p-5 shadow-premium backdrop-blur;
+  }
+
+  .case-note {
+    @apply rounded-2xl border border-bluebrand/10 bg-softmint/80 p-4;
+  }
+
+  .microcopy {
+    @apply text-sm font-bold leading-6 text-steel;
+  }
+
+  .sales-agent-figure {
+    animation: salesAgentIdle 4.6s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+
+  .sales-agent-figure.is-speaking {
+    animation: salesAgentSpeak 1.25s ease-in-out infinite;
+  }
+
+  .speech-wave {
+    @apply h-5 w-5 rounded-full border-2 border-geargreen;
+    animation: speechWave 1s ease-out infinite;
+  }
+
+  .gearbox-scene {
+    @apply relative h-[410px] w-[410px];
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transition: transform 600ms ease;
+  }
+
+  .group:hover .gearbox-scene {
+    transform: rotateX(4deg) rotateY(-7deg) scale(1.025);
+  }
+
+  .gearbox-orbit-ring {
+    @apply absolute rounded-full border border-bluebrand/10;
+    inset: 24px;
+    transform: rotateX(64deg) rotateZ(-16deg);
+  }
+
+  .gearbox-orbit-ring-a {
+    @apply border-accentred/25;
+    animation: powerTrainRing 9s linear infinite;
+  }
+
+  .gearbox-orbit-ring-b {
+    @apply border-geargreen/25;
+    inset: 54px;
+    animation: powerTrainRing 12s linear infinite reverse;
+  }
+
+  .gearbox-orbit {
+    @apply absolute inset-2 rounded-full border border-bluebrand/10 bg-[radial-gradient(circle,rgba(183,227,212,0.34),transparent_62%)];
+    animation: gearboxOrbitFloat 8s ease-in-out infinite;
+  }
+
+  .orbit-gear {
+    @apply absolute z-10 grid place-items-center rounded-full border-[14px] border-[#F59E0B] bg-[#FBBF24] shadow-[0_20px_42px_rgba(37,43,139,0.22)];
+  }
+
+  .orbit-gear::before {
+    content: "";
+    @apply absolute -inset-5 rounded-full border-[9px] border-dashed border-[#D97706];
+  }
+
+  .orbit-gear-hole {
+    @apply h-10 w-10 rounded-full border-[8px] border-steel bg-softmint;
+  }
+
+  .orbit-gear-left {
+    @apply left-1 top-[96px] h-24 w-24;
+    animation: gearboxGearB 4s linear infinite;
+  }
+
+  .orbit-gear-right {
+    @apply right-0 top-[82px] h-28 w-28 border-[16px];
+    animation: gearboxGearA 5s linear infinite;
+  }
+
+  .orbit-part {
+    @apply absolute rounded-2xl border border-white/60 bg-[linear-gradient(135deg,#4B5563,#DDEBE7)] shadow-[0_16px_30px_rgba(37,43,139,0.18)];
+  }
+
+  .orbit-part-a {
+    @apply left-14 top-6 h-16 w-8;
+    transform: rotate(-8deg);
+  }
+
+  .orbit-part-b {
+    @apply right-16 top-8 h-10 w-24;
+    transform: rotate(28deg);
+  }
+
+  .gearbox-platform {
+    @apply absolute left-4 right-4 top-[296px] h-20 rounded-[50%] bg-bluebrand/20 blur-md;
+    transform: rotateX(72deg);
+  }
+
+  .gearbox-glow {
+    @apply absolute left-[70px] top-[145px] h-[185px] w-[290px] rounded-[50%] bg-[radial-gradient(circle,rgba(30,155,99,0.34),rgba(183,227,212,0.16),transparent_68%)] blur-xl;
+    transform: rotateX(68deg) rotateZ(-16deg);
+    animation: gearboxGlow 2.6s ease-in-out infinite;
+  }
+
+  .gear-train-base {
+    @apply absolute left-[50px] top-[292px] h-16 w-[315px] rounded-[50%] bg-[radial-gradient(circle,rgba(37,43,139,0.28),rgba(37,43,139,0.08),transparent_72%)] blur-md;
+    transform: rotateX(72deg);
+  }
+
+  .precision-shaft {
+    @apply absolute z-[18] h-6 rounded-full border border-white/50 bg-[linear-gradient(90deg,#3F4854,#F4FBF8_42%,#9CA3AF_62%,#3F4854)] shadow-[0_16px_34px_rgba(37,43,139,0.22)];
+    transform: rotateX(62deg) rotateZ(-14deg);
+  }
+
+  .precision-shaft-a {
+    @apply left-[56px] top-[184px] w-[292px];
+  }
+
+  .precision-shaft-b {
+    @apply left-[82px] top-[258px] w-[250px];
+  }
+
+  .precision-shaft-c {
+    @apply left-[148px] top-[316px] w-[154px];
+  }
+
+  .real-gear {
+    @apply absolute z-30 grid place-items-center rounded-full shadow-[0_28px_58px_rgba(37,43,139,0.28)];
+    transform-style: preserve-3d;
+    background:
+      repeating-conic-gradient(from 0deg, #F59E0B 0deg 7deg, #D97706 7deg 13deg, transparent 13deg 17deg),
+      radial-gradient(circle at 34% 26%, #FFE3A3 0 8%, #F59E0B 32%, #D97706 64%, #995D08 100%);
+  }
+
+  .real-gear::before {
+    content: "";
+    @apply absolute inset-[15%] rounded-full border-[10px] border-steel bg-[radial-gradient(circle,#FFFFFF_0_28%,#B7E3D4_29%_47%,#4B5563_48%_56%,transparent_57%)];
+    box-shadow: inset 0 8px 18px rgba(37, 43, 139, 0.20);
+  }
+
+  .real-gear::after {
+    content: "";
+    @apply absolute -inset-2 rounded-full border border-white/60;
+    background: radial-gradient(circle at 28% 20%, rgba(255,255,255,0.62), transparent 28%);
+    mix-blend-mode: screen;
+  }
+
+  .real-gear-ring {
+    @apply absolute inset-[28%] rounded-full border-[8px] border-bluebrand bg-mint;
+  }
+
+  .real-gear-hub {
+    @apply relative z-10 h-[22%] w-[22%] rounded-full border-[6px] border-steel bg-white shadow-inner;
+  }
+
+  .real-gear-a {
+    @apply left-[56px] top-[118px] h-[138px] w-[138px];
+    animation: realGearClockwise 4s linear infinite;
+  }
+
+  .real-gear-b {
+    @apply left-[178px] top-[138px] h-[118px] w-[118px];
+    animation: realGearCounter 3.4s linear infinite;
+  }
+
+  .real-gear-c {
+    @apply left-[258px] top-[208px] h-[104px] w-[104px];
+    animation: realGearClockwise 3.1s linear infinite;
+  }
+
+  .real-gear-d {
+    @apply left-[132px] top-[238px] h-[126px] w-[126px];
+    animation: realGearCounter 3.8s linear infinite;
+  }
+
+  .gearbox-casing {
+    @apply absolute z-[24] rounded-[2rem] border border-white/70 shadow-[0_26px_64px_rgba(37,43,139,0.20)] backdrop-blur-md;
+    transform-style: preserve-3d;
+    animation: gearboxFloat 7s ease-in-out infinite;
+  }
+
+  .gearbox-casing::after {
+    content: "";
+    @apply absolute inset-x-8 top-4 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent;
+  }
+
+  .gearbox-casing-top {
+    @apply left-[60px] top-[142px] h-[84px] w-[300px] bg-[linear-gradient(135deg,rgba(255,255,255,0.78),rgba(183,227,212,0.42),rgba(37,43,139,0.10))];
+    border-radius: 34px 44px 18px 26px;
+    transform: rotateX(62deg) rotateZ(-15deg) skewX(-10deg);
+  }
+
+  .gearbox-casing-bottom {
+    @apply left-[70px] top-[226px] h-[74px] w-[284px] bg-[linear-gradient(135deg,rgba(37,43,139,0.18),rgba(255,255,255,0.68),rgba(183,227,212,0.34))];
+    border-radius: 20px 26px 36px 42px;
+    transform: rotateX(62deg) rotateZ(-15deg) skewX(-10deg);
+  }
+
+  .gear-shaft {
+    @apply absolute z-20 h-5 rounded-full bg-[linear-gradient(90deg,#4B5563,#DDEBE7,#4B5563)] shadow-[0_12px_25px_rgba(37,43,139,0.24)];
+    transform: rotateX(60deg) rotateZ(-15deg);
+  }
+
+  .gear-shaft-a {
+    @apply left-[28px] top-[178px] w-[360px];
+  }
+
+  .gear-shaft-b {
+    @apply left-[52px] top-[254px] w-[315px];
+  }
+
+  .gear-3d {
+    @apply absolute z-30 grid place-items-center rounded-full border-[16px] border-bluebrand bg-mint shadow-[0_25px_55px_rgba(37,43,139,0.28)];
+    transform-style: preserve-3d;
+  }
+
+  .gear-3d::before {
+    content: "";
+    @apply absolute -inset-7 rounded-full border-[10px] border-dashed border-geargreen;
+  }
+
+  .gear-3d::after {
+    content: "";
+    @apply absolute -inset-[16px] rounded-full border-[8px] border-dashed border-white/80 shadow-[inset_0_0_24px_rgba(37,43,139,0.14)];
+    transform: rotate(9deg);
+  }
+
+  .gear-core {
+    @apply h-10 w-10 rounded-full border-[8px] border-steel bg-white shadow-inner;
+  }
+
+  .gear-3d-a {
+    @apply left-[70px] top-[126px] h-36 w-36;
+    animation: gearboxGearA 3.7s linear infinite;
+  }
+
+  .gear-3d-b {
+    @apply left-[205px] top-[200px] h-32 w-32 border-[14px];
+    animation: gearboxGearB 3.7s linear infinite;
+  }
+
+  .gear-3d-c {
+    @apply left-[166px] top-[276px] h-28 w-28 border-[14px] border-geargreen;
+    animation: gearboxGearA 4.4s linear infinite reverse;
+  }
+
+  .bearing {
+    @apply absolute z-40 rounded-full border-[8px] border-steel bg-softmint/80 shadow-[0_12px_30px_rgba(37,43,139,0.2)];
+    transform: rotateX(60deg) rotateZ(-15deg);
+  }
+
+  .bearing-a {
+    @apply left-[48px] top-[164px] h-14 w-14;
+  }
+
+  .bearing-b {
+    @apply right-[42px] top-[244px] h-12 w-12;
+  }
+
+  .torque-line {
+    @apply absolute z-10 h-1 rounded-full bg-accentred shadow-[0_0_22px_rgba(217,68,68,0.8)];
+    transform-origin: left center;
+  }
+
+  .torque-line-a {
+    @apply left-[112px] top-[110px] w-44;
+    transform: rotate(-21deg);
+    animation: torquePulse 1.8s ease-in-out infinite;
+  }
+
+  .torque-line-b {
+    @apply left-[196px] top-[342px] w-40;
+    transform: rotate(17deg);
+    animation: torquePulse 1.8s ease-in-out infinite 0.45s;
+  }
+
+  .torque-line-c {
+    @apply left-[94px] top-[302px] w-36 bg-geargreen shadow-[0_0_22px_rgba(30,155,99,0.8)];
+    transform: rotate(-12deg);
+    animation: torquePulse 1.8s ease-in-out infinite 0.8s;
+  }
+
+  .service-bolt {
+    @apply absolute z-50 grid h-7 w-7 place-items-center rounded-full border-[5px] border-steel bg-softmint shadow-[0_10px_22px_rgba(37,43,139,0.22)];
+    transform: rotateX(58deg) rotateZ(-18deg);
+  }
+
+  .service-bolt::after {
+    content: "";
+    @apply h-2 w-2 rounded-full bg-accentred;
+    animation: boltTighten 1.4s ease-in-out infinite;
+  }
+
+  .service-bolt-a {
+    @apply left-[268px] top-[160px];
+  }
+
+  .service-bolt-b {
+    @apply left-[304px] top-[190px] h-5 w-5 border-[4px];
+    animation-delay: 0.35s;
+  }
+
+  .gearbox-nameplate {
+    @apply absolute left-[158px] top-[156px] z-[55] rounded-xl border border-white/70 bg-bluebrand px-5 py-2 text-[11px] font-black uppercase tracking-[0.2em] text-mint shadow-[0_14px_26px_rgba(37,43,139,0.24)];
+    transform: rotateX(62deg) rotateZ(-15deg) skewX(-10deg);
+    animation: gearboxFloat 7s ease-in-out infinite;
+  }
+
+  .technician-3d {
+    @apply absolute z-[70] left-[116px] top-[126px] h-[210px] w-[138px];
+    transform-style: preserve-3d;
+    transform: rotateX(6deg);
+    animation: technicianLean 3.4s ease-in-out infinite;
+  }
+
+  .tech-shadow {
+    @apply absolute bottom-0 left-0 h-8 w-32 rounded-[50%] bg-bluebrand/20 blur-sm;
+    transform: rotateX(72deg);
+  }
+
+  .tech-body {
+    @apply absolute left-[39px] top-[72px] h-[86px] w-[58px] rounded-[20px] border border-bluebrand/20 bg-[linear-gradient(135deg,#1F2A72,#3944B8)] shadow-[0_16px_30px_rgba(37,43,139,0.24)];
+  }
+
+  .tech-body::after {
+    content: "";
+    @apply absolute left-1/2 top-3 h-[58px] w-1 -translate-x-1/2 rounded-full bg-accentred;
+  }
+
+  .tech-head {
+    @apply absolute left-[42px] top-[34px] h-11 w-11 rounded-full border-[3px] border-steel bg-[#F2C69C] shadow-[0_8px_18px_rgba(37,43,139,0.18)];
+  }
+
+  .tech-helmet {
+    @apply absolute left-[35px] top-[21px] h-8 w-[58px] rounded-t-full bg-[linear-gradient(135deg,#1F2A72,#2F67B2)] shadow-[0_5px_12px_rgba(37,43,139,0.22)];
+  }
+
+  .tech-helmet::after {
+    content: "";
+    @apply absolute -bottom-1 left-0 h-2 w-16 rounded-full bg-bluebrand;
+  }
+
+  .tech-eye {
+    @apply absolute z-[80] top-[52px] h-1.5 w-1.5 rounded-full bg-bluebrand;
+  }
+
+  .tech-eye-left {
+    @apply left-[54px];
+  }
+
+  .tech-eye-right {
+    @apply left-[72px];
+  }
+
+  .tech-smile {
+    @apply absolute z-[80] left-[58px] top-[62px] h-3 w-5 rounded-b-full border-b-2 border-accentred;
+  }
+
+  .tech-logo-patch {
+    @apply absolute z-[85] left-[54px] top-[101px] grid h-7 w-8 place-items-center rounded-lg border border-white/70 bg-mint text-[9px] font-black text-bluebrand shadow-[0_6px_10px_rgba(37,43,139,0.16)];
+  }
+
+  .tech-arm {
+    @apply absolute h-5 rounded-full bg-[linear-gradient(90deg,#E7B88D,#F2C69C)] shadow-[0_8px_16px_rgba(37,43,139,0.14)];
+    transform-origin: left center;
+  }
+
+  .tech-arm-left {
+    @apply left-[28px] top-[91px] w-12;
+    transform: rotate(124deg);
+  }
+
+  .tech-arm-right {
+    @apply left-[86px] top-[90px] w-[104px];
+    transform: rotate(-28deg);
+    animation: wrenchTighten 1.4s ease-in-out infinite;
+  }
+
+  .tech-wrench {
+    @apply absolute -right-8 -top-1 h-3 w-12 rounded-full bg-[linear-gradient(90deg,#4B5563,#DDEBE7,#4B5563)] shadow-[0_0_16px_rgba(217,68,68,0.28)];
+    transform: rotate(9deg);
+  }
+
+  .tech-wrench::before,
+  .tech-wrench::after {
+    content: "";
+    @apply absolute right-[-8px] h-2 w-4 rounded-full bg-steel;
+  }
+
+  .tech-wrench::before {
+    top: -4px;
+    transform: rotate(42deg);
+  }
+
+  .tech-wrench::after {
+    bottom: -4px;
+    transform: rotate(-42deg);
+  }
+
+  .tech-leg {
+    @apply absolute top-[150px] h-14 w-6 rounded-full bg-steel shadow-[0_10px_18px_rgba(37,43,139,0.18)];
+    transform-origin: top center;
+  }
+
+  .tech-leg-left {
+    @apply left-[43px];
+    transform: rotate(10deg);
+  }
+
+  .tech-leg-right {
+    @apply left-[74px];
+    transform: rotate(-16deg);
+  }
+
+  .tool-can {
+    @apply absolute z-[75] rounded-xl border border-white/60 bg-[linear-gradient(180deg,#FBBF24,#D97706)] shadow-[0_14px_22px_rgba(37,43,139,0.2)];
+  }
+
+  .tool-can-a {
+    @apply bottom-8 left-14 h-12 w-8;
+  }
+
+  .tool-can-b {
+    @apply bottom-10 right-16 h-9 w-12;
+    transform: rotate(-12deg);
+  }
+
+  @keyframes gearboxFloat {
+    0%, 100% {
+      transform: rotateX(60deg) rotateZ(-15deg) translateY(0);
+    }
+    50% {
+      transform: rotateX(60deg) rotateZ(-15deg) translateY(-10px);
+    }
+  }
+
+  @keyframes gearboxGearA {
+    to {
+      transform: rotateX(60deg) rotateZ(345deg);
+    }
+  }
+
+  @keyframes gearboxGearB {
+    to {
+      transform: rotateX(60deg) rotateZ(-375deg);
+    }
+  }
+
+  @keyframes torquePulse {
+    0%, 100% {
+      opacity: 0.28;
+      filter: blur(0);
+    }
+    50% {
+      opacity: 1;
+      filter: blur(0.5px);
+    }
+  }
+
+  @keyframes gearboxOrbitFloat {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(2deg);
+    }
+  }
+
+  @keyframes powerTrainRing {
+    to {
+      transform: rotateX(64deg) rotateZ(344deg);
+    }
+  }
+
+  @keyframes gearboxGlow {
+    0%, 100% {
+      opacity: 0.46;
+      transform: rotateX(68deg) rotateZ(-16deg) scale(0.94);
+    }
+    50% {
+      opacity: 0.86;
+      transform: rotateX(68deg) rotateZ(-16deg) scale(1.04);
+    }
+  }
+
+  @keyframes realGearClockwise {
+    to {
+      transform: rotateX(62deg) rotateZ(346deg);
+    }
+  }
+
+  @keyframes realGearCounter {
+    to {
+      transform: rotateX(62deg) rotateZ(-374deg);
+    }
+  }
+
+  @keyframes technicianLean {
+    0%, 100% {
+      transform: rotateX(6deg) translateY(0);
+    }
+    50% {
+      transform: rotateX(6deg) translateY(-4px);
+    }
+  }
+
+  @keyframes wrenchTighten {
+    0%, 100% {
+      transform: rotate(-28deg);
+    }
+    45% {
+      transform: rotate(-8deg);
+    }
+    70% {
+      transform: rotate(-34deg);
+    }
+  }
+
+  @keyframes boltTighten {
+    0%, 100% {
+      transform: scale(0.8);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scale(1.15);
+      opacity: 1;
+    }
+  }
+
+  @keyframes salesAgentIdle {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    45% {
+      transform: translateY(-3px) rotate(-0.7deg);
+    }
+    70% {
+      transform: translateY(-1px) rotate(0.4deg);
+    }
+  }
+
+  @keyframes salesAgentSpeak {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg) scale(1);
+    }
+    35% {
+      transform: translateY(-4px) rotate(-1deg) scale(1.015);
+    }
+    68% {
+      transform: translateY(-1px) rotate(0.8deg) scale(1.005);
+    }
+  }
+
+  @keyframes speechWave {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.65);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+}

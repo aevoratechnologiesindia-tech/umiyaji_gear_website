@@ -1,0 +1,142 @@
+[
+  {
+    "viewport": "mobile-360",
+    "route": "/",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-360",
+    "route": "/products",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-360",
+    "route": "/services",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-360",
+    "route": "/projects",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-360",
+    "route": "/contact",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-390",
+    "route": "/",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-390",
+    "route": "/products",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-390",
+    "route": "/services",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-390",
+    "route": "/projects",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "mobile-390",
+    "route": "/contact",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "tablet-768",
+    "route": "/",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "tablet-768",
+    "route": "/products",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "tablet-768",
+    "route": "/services",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "tablet-768",
+    "route": "/projects",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "tablet-768",
+    "route": "/contact",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "desktop-1366",
+    "route": "/",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "desktop-1366",
+    "route": "/products",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "desktop-1366",
+    "route": "/services",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "desktop-1366",
+    "route": "/projects",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  },
+  {
+    "viewport": "desktop-1366",
+    "route": "/contact",
+    "consoleErrors": [],
+    "overflowX": 0,
+    "clipped": []
+  }
+]

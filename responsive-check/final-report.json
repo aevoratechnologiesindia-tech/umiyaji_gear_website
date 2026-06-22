@@ -1,0 +1,113 @@
+{
+  "issues": [],
+  "menuMetrics": {
+    "left": 16,
+    "right": 344,
+    "bottom": 475,
+    "overflowX": 0
+  },
+  "products": [
+    {
+      "title": "Worm Gear Set",
+      "img": "/images/gearbox/worm-gear-set.webp"
+    },
+    {
+      "title": "Extruder Helical Gearbox",
+      "img": "/images/gearbox/extruder-helical-gearbox.webp"
+    },
+    {
+      "title": "Machined Spur Gear",
+      "img": "/images/gearbox/machined-spur-gear.webp"
+    },
+    {
+      "title": "Spiral Bevel Gear Set",
+      "img": "/images/gearbox/spiral-bevel-gears.webp"
+    },
+    {
+      "title": "Industrial Gearbox Service",
+      "img": "/images/gearbox/industrial-blue-gearbox.webp"
+    },
+    {
+      "title": "Precision Gear Shaft",
+      "img": "/images/gearbox/precision-gear-shaft.webp"
+    },
+    {
+      "title": "Motor Mounted Gearbox",
+      "img": "/images/gearbox/motor-mounted-gearbox.webp"
+    },
+    {
+      "title": "Custom Industrial Gear",
+      "img": "/images/gearbox/custom-industrial-gear.webp"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Helical Gear Box",
+      "img": "/images/projects/helical-gear-box-project.webp"
+    },
+    {
+      "title": "Pinion",
+      "img": "/images/projects/pinion-project.webp"
+    },
+    {
+      "title": "Spur Gear",
+      "img": "/images/gearbox/machined-spur-gear.webp"
+    },
+    {
+      "title": "Worm Gear",
+      "img": "/images/gearbox/worm-gear-set.webp"
+    },
+    {
+      "title": "Fabrication Work",
+      "img": "/images/projects/fabrication-work-project.webp"
+    },
+    {
+      "title": "Special Part Developing",
+      "img": "/images/projects/special-part-developing-project.webp"
+    }
+  ],
+  "services": [
+    {
+      "title": "Gearbox Repairing",
+      "img": "/images/services/gearbox-repairing-premium.webp"
+    },
+    {
+      "title": "Gearbox Fitting",
+      "img": "/images/services/gearbox-fitting-premium.webp"
+    },
+    {
+      "title": "Gearbox Maintenance",
+      "img": "/images/services/gearbox-maintenance-premium.webp"
+    },
+    {
+      "title": "Gear Alignment",
+      "img": "/images/services/gear-alignment-premium.webp"
+    },
+    {
+      "title": "Precision Gearbox Overhaul",
+      "img": "/images/services/precision-gearbox-overhaul.webp"
+    },
+    {
+      "title": "Premium Gearbox Performance Tuning",
+      "img": "/images/services/smooth-drive-performance.webp"
+    },
+    {
+      "title": "Emergency Breakdown Support",
+      "img": "/images/services/priority-gearbox-support.webp"
+    },
+    {
+      "title": "Custom Gear Manufacturing",
+      "img": "/images/services/custom-gear-manufacturing-premium.webp"
+    }
+  ],
+  "industries": [
+    "Textile Mills",
+    "Steel Plants",
+    "Plastic Extrusion",
+    "Packaging Lines",
+    "Food Processing",
+    "Chemical Processing",
+    "Conveyor Systems",
+    "Manufacturing Plants"
+  ]
+}

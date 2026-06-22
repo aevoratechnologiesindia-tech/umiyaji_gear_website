@@ -1,0 +1,22 @@
+{
+  "name": "umiyaji-gear-chakkar-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --ignore data src/server.js",
+    "start": "node src/server.js",
+    "test:mail": "node scripts/send-test-mail.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "nanoid": "^5.0.9",
+    "nodemailer": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
