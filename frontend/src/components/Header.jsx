@@ -17,7 +17,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const { content } = useLanguage();
   const navItems = navPaths.map((item) => ({ to: item.to, label: content.nav[item.labelIndex] }));
-  const companyEmail = 'umiyajigear2019@gmail.com';
+  const companyEmail = 'sales.umiyajigears@gmail.com';
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/80 bg-white/96 shadow-[0_12px_34px_rgba(37,43,139,0.09)] backdrop-blur-2xl">

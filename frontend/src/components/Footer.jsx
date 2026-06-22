@@ -36,7 +36,7 @@ function SocialLogo({ name }) {
 
 export default function Footer() {
   const { content } = useLanguage();
-  const companyEmail = 'umiyajigear2019@gmail.com';
+  const companyEmail = 'sales.umiyajigears@gmail.com';
   const quickLinks = [
     { label: content.nav[1], to: '/products' },
     { label: content.nav[2], to: '/services' },

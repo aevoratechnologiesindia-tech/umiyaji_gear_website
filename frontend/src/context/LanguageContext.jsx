@@ -150,7 +150,7 @@ const rawContent = {
   industries: ['Textile Mills', 'Steel Plants', 'Plastic Extrusion', 'Packaging Lines', 'Food Processing', 'Chemical Processing', 'Conveyor Systems', 'Manufacturing Plants'],
   projects: [
     ['Cog', 'Gearbox Project', 'Helical Gear Box', 'A helical gearbox was serviced with teeth contact setting, part replacement and alignment for smooth factory production.'],
-    ['Wrench', 'Gearbox Project', 'Pinion', 'Pinion work developed from sample size with accurate bore, keyway, and tooth profile for proper gearbox matching.'],
+    ['Wrench', 'Gearbox Project', 'Helical Pinion', 'Helical pinion work developed from sample size with accurate bore, keyway, and tooth profile for proper gearbox matching.'],
     ['Hammer', 'Gear Manufacturing', 'Helical Pinion', 'Helical pinion replacement made for gearbox applications where accurate teeth angle, bore fitment, and smooth contact helped restore dependable machine running.'],
     ['Layers3', 'Gearbox Project', 'Worm Gear', 'Worm gear set prepared for compact speed reduction with smooth movement, proper contact, and dependable load transfer.'],
     ['Factory', 'Workshop Project', 'Fabrication Work', 'Fabrication support completed for gearbox mounting and machine fitting so the drive unit stayed stable during operation.'],
@@ -267,7 +267,7 @@ const dictionaries = {
     industries: ['ટેક્સટાઇલ', 'સિમેન્ટ', 'સ્ટીલ', 'કેમિકલ', 'પ્લાસ્ટિક', 'પેકેજિંગ', 'ફૂડ ઇન્ડસ્ટ્રી', 'મેન્યુફેક્ચરિંગ પ્લાન્ટ્સ'],
     projects: [
       ['Cog', 'ગિયર ઉત્પાદન પ્રોજેક્ટ્સ', 'કસ્ટમ વર્મ ગિયર સેટ', 'સ્મૂથ ગિયરબોક્સ મોશન માટે સેમ્પલ આધારિત ઉત્પાદન.'],
-      ['Wrench', 'ગિયરબોક્સ રીપેર પ્રોજેક્ટ્સ', 'ઇન્ડસ્ટ્રીયલ ગિયરબોક્સ રીપેર', 'ઘસાયેલા ગિયર રિપ્લેસમેન્ટ, તપાસ અને ફિટિંગ સપોર્ટ.'],
+      ['Wrench', 'ગિયરબોક્સ પ્રોજેક્ટ', 'હેલિકલ પિનિયન', 'સેમ્પલ સાઇઝ પરથી સચોટ બોર, કી-વે અને ટૂથ પ્રોફાઇલ સાથે બનાવેલ હેલિકલ પિનિયન.'],
       ['Hammer', 'ઇન્ડસ્ટ્રીયલ ઇન્સ્ટોલેશન પ્રોજેક્ટ્સ', 'ડ્રાઇવ યુનિટ ફિટિંગ', 'પ્રોડક્શન મશીનરી માટે ગિયરબોક્સ ફિટિંગ અને ડ્રાઇવ એલાઇનમેન્ટ.'],
       ['Layers3', 'બિફોર/આફ્ટર રીપેર શોકેસ', 'ડેમેજ ગિયર રિકવરી', 'ફેક્ટરી બ્રેકડાઉન સપોર્ટ માટે રીપેર વર્કફ્લો.'],
       ['Factory', 'વર્કશોપ ગેલેરી', 'મશીનિંગ અને ઇન્સ્પેક્શન', 'લેથ, ગિયર કટિંગ, ફિટિંગ અને તપાસ કામ.'],
@@ -378,7 +378,7 @@ const dictionaries = {
     industries: ['टेक्सटाइल', 'सीमेंट', 'स्टील', 'केमिकल', 'प्लास्टिक', 'पैकेजिंग', 'फूड इंडस्ट्री', 'मैन्युफैक्चरिंग प्लांट्स'],
     projects: [
       ['Cog', 'गियर निर्माण प्रोजेक्ट्स', 'कस्टम वर्म गियर सेट', 'स्मूथ गियरबॉक्स मोशन के लिए सैंपल आधारित निर्माण.'],
-      ['Wrench', 'गियरबॉक्स रिपेयर प्रोजेक्ट्स', 'इंडस्ट्रियल गियरबॉक्स रिपेयर', 'घिसे गियर रिप्लेसमेंट, जांच और फिटिंग सपोर्ट.'],
+      ['Wrench', 'गियरबॉक्स प्रोजेक्ट', 'हेलिकल पिनियन', 'सैंपल साइज से सटीक बोर, की-वे और टूथ प्रोफाइल के साथ तैयार किया गया हेलिकल पिनियन।'],
       ['Hammer', 'इंडस्ट्रियल इंस्टॉलेशन प्रोजेक्ट्स', 'ड्राइव यूनिट फिटिंग', 'प्रोडक्शन मशीनरी के लिए गियरबॉक्स फिटिंग और ड्राइव अलाइनमेंट.'],
       ['Layers3', 'बिफोर/आफ्टर रिपेयर शोकेस', 'डैमेज गियर रिकवरी', 'फैक्टरी ब्रेकडाउन सपोर्ट के लिए रिपेयर वर्कफ्लो.'],
       ['Factory', 'वर्कशॉप गैलरी', 'मशीनिंग और इंस्पेक्शन', 'लेथ, गियर कटिंग, फिटिंग और जांच काम.'],
