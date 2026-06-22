@@ -3,7 +3,7 @@ import { AlertTriangle, BadgeCheck, Camera, CheckCircle2, Clock, MessageCircle, 
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const API_BASE = import.meta.env.VITE_API_BASE || '';
-const empty = { name: '', phone: '', company: '', location: '', requirementType: 'Gearbox Repair', subject: '', message: '' };
+const empty = { name: '', phone: '', company: '', location: '', requirementType: '', subject: '', message: '' };
 const salesPhone = '+91 94294 00690';
 const salesPhoneHref = 'tel:+919429400690';
 const supportPhone = '+91 98251 55937';
@@ -12,26 +12,6 @@ const mapQuery = encodeURIComponent('22.2754536,70.7884674');
 const mapLink = 'https://www.google.com/maps/place/22%C2%B016%2731.6%22N+70%C2%B047%2718.5%22E/@22.2754536,70.7858925,17z/data=!3m1!4b1!4m4!3m3!8m2!3d22.2754536!4d70.7884674?hl=en&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D';
 const whatsappPhoto = 'https://wa.me/919429400690?text=Hello%20Umiyaji%20Gear%20Chakkar%2C%20I%20want%20to%20send%20gearbox%20or%20gear%20photos%20for%20quotation.';
 const leadEmail = 'sales.umiyajigears@gmail.com';
-
-const requirementTypes = [
-  ['New Gear', Settings],
-  ['Gearbox Repair', Wrench],
-  ['Fitting', CheckCircle2],
-  ['Maintenance', Clock],
-  ['Emergency', AlertTriangle]
-];
-
-const processSteps = [
-  ['01', 'Send requirement'],
-  ['02', 'Share photo / size'],
-  ['03', 'Get callback']
-];
-
-const trustSignals = [
-  [BadgeCheck, 'After Service Direct Workshop Support'],
-  [Wrench, 'Gearbox repair + fitting'],
-  [Settings, 'Custom gear manufacturing']
-];
 
 function FieldLabel({ children, required = false }) {
   return (
@@ -64,9 +44,27 @@ async function sendFallbackEmail(payload) {
 }
 
 export default function Contact() {
-  const [form, setForm] = useState(empty);
-  const [status, setStatus] = useState('');
   const { content } = useLanguage();
+  const [form, setForm] = useState(() => ({
+    ...empty,
+    requirementType: content.contact.requirementTypes.gearboxRepair
+  }));
+  const [status, setStatus] = useState('');
+
+  const requirementTypes = [
+    [content.contact.requirementTypes.newGear, Settings],
+    [content.contact.requirementTypes.gearboxRepair, Wrench],
+    [content.contact.requirementTypes.fitting, CheckCircle2],
+    [content.contact.requirementTypes.maintenance, Clock],
+    [content.contact.requirementTypes.emergency, AlertTriangle]
+  ];
+
+  const processSteps = content.contact.processSteps;
+  const trustSignals = [
+    [BadgeCheck, content.contact.trustSignals[0]],
+    [Wrench, content.contact.trustSignals[1]],
+    [Settings, content.contact.trustSignals[2]]
+  ];
 
   function update(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -92,12 +90,18 @@ export default function Contact() {
       });
       if (!response.ok) throw new Error('Failed');
       setStatus(content.form.sent);
-      setForm(empty);
+      setForm(() => ({
+        ...empty,
+        requirementType: content.contact.requirementTypes.gearboxRepair
+      }));
     } catch {
       try {
         await sendFallbackEmail(payload);
         setStatus(content.form.sent);
-        setForm(empty);
+        setForm(() => ({
+          ...empty,
+          requirementType: content.contact.requirementTypes.gearboxRepair
+        }));
       } catch {
         setStatus(content.form.error);
       }
@@ -110,13 +114,13 @@ export default function Contact() {
         <div className="container-industrial">
           <div className="mb-5 grid gap-3 md:grid-cols-[1fr_auto] md:items-end">
             <div>
-              <p className="premium-kicker">Contact Us</p>
+              <p className="premium-kicker">{content.contact.eyebrow}</p>
               <h1 className="mt-5 max-w-4xl text-4xl font-black uppercase leading-tight text-bluebrand md:text-5xl">
-                Send your gear or gearbox requirement.
+                {content.contact.title}
               </h1>
             </div>
             <a className="btn-primary w-fit" href={salesPhoneHref}>
-              <Phone size={18} /> Sales: {salesPhone}
+              <Phone size={18} /> {content.header.sales}: {salesPhone}
             </a>
           </div>
 
@@ -124,31 +128,31 @@ export default function Contact() {
             <form className="rounded-[1.1rem] border border-white/80 bg-white p-5 shadow-[0_18px_54px_rgba(37,43,139,0.12)] md:p-7" onSubmit={submit}>
               <div className="flex flex-col justify-between gap-3 border-b border-bluebrand/10 pb-5 md:flex-row md:items-end">
                 <div>
-                  <p className="text-xs font-black uppercase tracking-[0.16em] text-accentred">Workshop Inquiry</p>
-                  <h2 className="mt-1 text-2xl font-black uppercase text-bluebrand">Share requirement details</h2>
+                  <p className="text-xs font-black uppercase tracking-[0.16em] text-accentred">{content.contact.inquiryType}</p>
+                  <h2 className="mt-1 text-2xl font-black uppercase text-bluebrand">{content.contact.inquiryTitle}</h2>
                 </div>
-                <p className="max-w-md text-sm font-bold leading-6 text-steel">Add contact, machine issue, size or sample details.</p>
+                <p className="max-w-md text-sm font-bold leading-6 text-steel">{content.contact.inquiryText}</p>
               </div>
 
               <div className="mt-5 grid gap-2 rounded-xl border border-bluebrand/10 bg-softmint/45 p-2 md:grid-cols-3">
                 <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={salesPhoneHref}>
                   <Phone className="text-geargreen" size={17} />
-                  Sales {salesPhone}
+                  {content.header.sales} {salesPhone}
                 </a>
                 <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand">
                   <Phone className="text-geargreen" size={17} />
-                  Support {supportPhone}
+                  {content.header.support} {supportPhone}
                 </div>
                 <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={whatsappPhoto} target="_blank" rel="noreferrer">
                   <MessageCircle className="text-geargreen" size={17} />
-                  WhatsApp Photo
+                  {content.contact.whatsappPhoto}
                 </a>
               </div>
 
               <div className="mt-6 rounded-xl border border-bluebrand/10 bg-white p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
-                  <h3 className="text-sm font-black uppercase tracking-[0.12em] text-bluebrand">Work Requirement</h3>
-                  <span className="text-xs font-bold text-steel">Select one</span>
+                  <h3 className="text-sm font-black uppercase tracking-[0.12em] text-bluebrand">{content.contact.requirementTitle}</h3>
+                  <span className="text-xs font-bold text-steel">{content.contact.selectOne}</span>
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
                   {requirementTypes.map(([type, Icon]) => {
@@ -169,28 +173,28 @@ export default function Contact() {
               </div>
 
               <div className="mt-4 rounded-xl border border-bluebrand/10 bg-white p-4">
-                <h3 className="mb-4 text-sm font-black uppercase tracking-[0.12em] text-bluebrand">Contact Details</h3>
+                <h3 className="mb-4 text-sm font-black uppercase tracking-[0.12em] text-bluebrand">{content.contact.contactDetails}</h3>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label><FieldLabel required>{content.form.name}</FieldLabel><input className="industrial-input mt-2 bg-white" name="name" value={form.name} onChange={update} placeholder="Your name" required /></label>
-                  <label><FieldLabel required>{content.form.phone}</FieldLabel><input className="industrial-input mt-2 bg-white" name="phone" value={form.phone} onChange={update} placeholder="+91 phone number" required /></label>
-                  <label><FieldLabel>{content.form.companyName}</FieldLabel><input className="industrial-input mt-2 bg-white" name="company" value={form.company} onChange={update} placeholder="Company / workshop name" /></label>
-                  <label><FieldLabel>{content.form.location}</FieldLabel><input className="industrial-input mt-2 bg-white" name="location" value={form.location} onChange={update} placeholder="City / industrial area" /></label>
+                  <label><FieldLabel required>{content.form.name}</FieldLabel><input className="industrial-input mt-2 bg-white" name="name" value={form.name} onChange={update} placeholder={content.contact.namePlaceholder} required /></label>
+                  <label><FieldLabel required>{content.form.phone}</FieldLabel><input className="industrial-input mt-2 bg-white" name="phone" value={form.phone} onChange={update} placeholder={content.contact.phonePlaceholder} required /></label>
+                  <label><FieldLabel>{content.form.companyName}</FieldLabel><input className="industrial-input mt-2 bg-white" name="company" value={form.company} onChange={update} placeholder={content.contact.companyPlaceholder} /></label>
+                  <label><FieldLabel>{content.form.location}</FieldLabel><input className="industrial-input mt-2 bg-white" name="location" value={form.location} onChange={update} placeholder={content.contact.locationPlaceholder} /></label>
                 </div>
               </div>
 
               <div className="mt-4 rounded-xl border border-bluebrand/10 bg-white p-4">
-                <h3 className="mb-4 text-sm font-black uppercase tracking-[0.12em] text-bluebrand">Machine Details</h3>
+                <h3 className="mb-4 text-sm font-black uppercase tracking-[0.12em] text-bluebrand">{content.contact.machineDetails}</h3>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <label><FieldLabel required>{content.form.requirement}</FieldLabel><input className="industrial-input mt-2 bg-white" name="subject" value={form.subject} onChange={update} placeholder="Gear, gearbox, shaft, heavy gearbox service..." required /></label>
+                  <label><FieldLabel required>{content.form.requirement}</FieldLabel><input className="industrial-input mt-2 bg-white" name="subject" value={form.subject} onChange={update} placeholder={content.contact.requirementPlaceholder} required /></label>
                 </div>
-                <label className="mt-4 block"><FieldLabel required>{content.form.message}</FieldLabel><textarea className="industrial-input mt-2 min-h-32 bg-white" name="message" value={form.message} onChange={update} rows="4" placeholder="Machine type, gear teeth, bore size, OD, service requirement, quantity, urgency, or sample/drawing details." required /></label>
+                <label className="mt-4 block"><FieldLabel required>{content.form.message}</FieldLabel><textarea className="industrial-input mt-2 min-h-32 bg-white" name="message" value={form.message} onChange={update} rows="4" placeholder={content.contact.messagePlaceholder} required /></label>
               </div>
 
               <div className="mt-5 flex flex-col justify-between gap-4 rounded-[1.1rem] border border-bluebrand/10 bg-softmint/55 p-4 md:flex-row md:items-center">
-                <p className="text-sm font-bold leading-6 text-steel">Photos help us understand fitment and quotation faster.</p>
+                <p className="text-sm font-bold leading-6 text-steel">{content.contact.photoNote}</p>
                 <div className="flex flex-wrap gap-3">
                   <button className="btn-primary" type="submit"><Send size={18} /> {content.common.submitInquiry}</button>
-                  <a className="btn-secondary opacity-85" href={whatsappPhoto} target="_blank" rel="noreferrer"><Camera size={18} /> Send Photo</a>
+                  <a className="btn-secondary opacity-85" href={whatsappPhoto} target="_blank" rel="noreferrer"><Camera size={18} /> {content.contact.sendPhoto}</a>
                 </div>
               </div>
               {status && (
@@ -229,14 +233,14 @@ export default function Contact() {
         <div className="container-industrial">
           <div className="grid overflow-hidden rounded-[1.35rem] border border-white/70 bg-white shadow-industrial lg:grid-cols-[0.72fr_1.28fr]">
             <div className="bg-softmint/75 p-6 md:p-8">
-              <p className="premium-kicker">Workshop Location</p>
-              <h2 className="mt-5 text-3xl font-black uppercase leading-tight text-bluebrand">Visit the Rajkot workshop.</h2>
+              <p className="premium-kicker">{content.contact.locationEyebrow}</p>
+              <h2 className="mt-5 text-3xl font-black uppercase leading-tight text-bluebrand">{content.contact.locationTitle}</h2>
               <p className="mt-4 font-bold leading-8 text-steel">{workshopAddress}.</p>
               <div className="mt-6 grid gap-3">
                 <a className="btn-primary w-fit" href={mapLink} target="_blank" rel="noreferrer">
-                  <Navigation size={18} /> Open Google Maps
+                  <Navigation size={18} /> {content.contact.openMaps}
                 </a>
-                <a className="btn-secondary w-fit" href={salesPhoneHref}><Phone size={18} /> Call Before Visit</a>
+                <a className="btn-secondary w-fit" href={salesPhoneHref}><Phone size={18} /> {content.contact.callBeforeVisit}</a>
               </div>
             </div>
             <iframe

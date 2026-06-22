@@ -26,7 +26,7 @@ export default function Home() {
         <div className="absolute left-0 right-0 top-0 h-1 bg-accentred" />
         <div className="container-industrial relative grid min-h-[calc(100svh-72px)] items-center gap-6 py-6 md:min-h-[calc(100svh-152px)] md:py-8 lg:grid-cols-[0.96fr_1.04fr] lg:py-8">
           <motion.div className="max-w-5xl" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
-            <p className="premium-kicker">Rajkot Gear Manufacturer</p>
+            <p className="premium-kicker">{content.home.heroKicker}</p>
             <h1 className="mt-3 max-w-5xl text-4xl font-black uppercase leading-[0.95] tracking-tight text-bluebrand sm:text-5xl md:text-6xl xl:text-7xl">{company.name}</h1>
             <p className="mt-4 max-w-4xl text-lg font-black leading-tight text-bluebrand md:text-2xl xl:text-3xl">{company.heroLine}</p>
             <p className="mt-3 hidden max-w-4xl text-base font-bold leading-7 text-steel sm:block md:text-lg">{company.description}</p>
@@ -39,7 +39,7 @@ export default function Home() {
             </div>
           </motion.div>
           <motion.div className="relative mx-auto h-[180px] w-full max-w-[500px] min-w-0 sm:h-[245px] lg:h-[300px] lg:self-center xl:h-[325px]" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.75 }}>
-            <Suspense fallback={<div className="gearbox-model-shell grid place-items-center text-sm font-black uppercase tracking-[0.18em] text-bluebrand">Loading gearbox</div>}>
+            <Suspense fallback={<div className="gearbox-model-shell grid place-items-center text-sm font-black uppercase tracking-[0.18em] text-bluebrand">{content.home.loadingGearbox}</div>}>
               <GearboxModel />
             </Suspense>
           </motion.div>
@@ -151,7 +151,7 @@ export default function Home() {
                   <div className="absolute inset-0 bg-gradient-to-t from-bluebrand/76 via-bluebrand/10 to-transparent" />
                 </div>
                 <div className="p-7">
-                  <p className="premium-kicker text-mint">Project</p>
+                  <p className="premium-kicker text-mint">{item.category}</p>
                   <h3 className="mt-5 text-2xl font-black uppercase text-white">{item.title}</h3>
                 </div>
               </motion.div>

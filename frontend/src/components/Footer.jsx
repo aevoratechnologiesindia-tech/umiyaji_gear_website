@@ -46,18 +46,18 @@ export default function Footer() {
   const company = {
     ...content.company,
     phones: [
-      { name: 'Sales', number: '+91 94294 00690', whatsapp: '919429400690' },
-      { name: 'Support', number: '+91 98251 55937', whatsapp: '919825155937' }
+      { name: content.header.sales, number: '+91 94294 00690', whatsapp: '919429400690' },
+      { name: content.header.support, number: '+91 98251 55937', whatsapp: '919825155937' }
     ],
     address: '4 - Gulabwdi, Opp. Giriraj Enterprise, Umakant Pandit Udhyognagar, Mavdi Plot, Rajkot - 360004.'
   };
   const mapLink = 'https://www.google.com/maps/place/22%C2%B016%2731.6%22N+70%C2%B047%2718.5%22E/@22.2754536,70.7858925,17z/data=!3m1!4b1!4m4!3m3!8m2!3d22.2754536!4d70.7884674?hl=en&entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D';
-  const trustItems = [
-    [ShieldCheck, 'Quality Assured', 'High quality products built to last.'],
-    [Settings, 'Precision Engineering', 'Advanced technology for high precision.'],
-    [Wrench, 'Expert Support', 'Skilled team support for repair and fitting.'],
-    [Clock3, 'Timely Delivery', 'On-time delivery, every time.']
-  ];
+  const trustIcons = [ShieldCheck, Settings, Wrench, Clock3];
+  const trustItems = content.footer.trustItems.map(([title, text], index) => [
+    trustIcons[index],
+    title,
+    text
+  ]);
 
   return (
     <footer className="relative overflow-hidden border-t-[6px] border-accentred bg-[#101c62] text-white">
@@ -174,7 +174,7 @@ export default function Footer() {
             <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(20,255,177,0.55),rgba(255,255,255,0.04),rgba(37,43,139,0.45))] opacity-75 transition group-hover:opacity-100" />
             <span className="relative flex items-center gap-3 rounded-2xl bg-[linear-gradient(135deg,rgba(11,11,79,0.96),rgba(24,31,118,0.92))] px-4 py-2.5">
               <span className="text-left">
-                <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-mint">Developed by</span>
+                <span className="block text-[9px] font-black uppercase tracking-[0.2em] text-mint">{content.footer.developedBy}</span>
                 <img
                   alt="Aevora Technologies"
                   className="mt-1 h-7 w-auto object-contain transition group-hover:scale-[1.03]"
@@ -186,9 +186,9 @@ export default function Footer() {
           <div className="grid justify-items-center gap-3 text-white/82">
             <p className="text-sm font-medium">(C) {new Date().getFullYear()} Umiyaji Gear Chakkar. All Rights Reserved.</p>
             <div className="flex flex-wrap justify-center gap-4 text-xs font-medium text-white/78">
-              <Link to="/contact" className="hover:text-white">Privacy Policy</Link>
+              <Link to="/contact" className="hover:text-white">{content.footer.privacyPolicy}</Link>
               <span className="text-white/35">|</span>
-              <Link to="/contact" className="hover:text-white">Terms & Conditions</Link>
+              <Link to="/contact" className="hover:text-white">{content.footer.termsAndConditions}</Link>
             </div>
           </div>
         </div>

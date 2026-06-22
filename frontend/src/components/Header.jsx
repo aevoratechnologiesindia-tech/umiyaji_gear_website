@@ -24,14 +24,14 @@ export default function Header() {
       <div className="hidden border-b border-bluebrand/10 bg-bluebrand text-white lg:block">
         <div className="container-industrial flex h-8 items-center justify-between gap-6 text-[11px] font-black uppercase tracking-[0.10em]">
           <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-2"><Phone size={14} /> Sales: +91 94294 00690</span>
-            <span className="inline-flex items-center gap-2"><Phone size={14} /> Support: +91 98251 55937</span>
+            <span className="inline-flex items-center gap-2"><Phone size={14} /> {content.header.sales}: +91 94294 00690</span>
+            <span className="inline-flex items-center gap-2"><Phone size={14} /> {content.header.support}: +91 98251 55937</span>
           </div>
           <div className="flex items-center gap-5">
             <a className="inline-flex items-center gap-2 text-mint transition hover:text-white" href={`mailto:${companyEmail}`}>
               <Mail size={14} /> {companyEmail}
             </a>
-            <span className="inline-flex items-center gap-2 text-mint"><MapPin size={14} /> Serving Gearbox Service Across Saurashtra</span>
+            <span className="inline-flex items-center gap-2 text-mint"><MapPin size={14} /> {content.header.tagline}</span>
           </div>
         </div>
       </div>
@@ -40,8 +40,8 @@ export default function Header() {
         <Link className="group flex items-center gap-4 uppercase text-bluebrand" to="/" onClick={() => setOpen(false)}>
           <Logo size="xs" />
           <span className="hidden border-l-2 border-accentred/70 pl-4 text-[11px] font-black uppercase leading-5 tracking-[0.18em] text-steel xl:block">
-            Industrial Gear Manufacturing<br />
-            Gearbox Repairing & Fitting
+            {content.header.subtitle1}<br />
+            {content.header.subtitle2}
           </span>
         </Link>
 
