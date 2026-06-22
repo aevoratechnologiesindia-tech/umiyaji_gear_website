@@ -9,9 +9,10 @@
   ],
   "scripts": {
     "install:all": "npm install",
+    "postinstall": "npm run build",
     "dev": "concurrently \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
     "build": "npm run build --workspace frontend",
-    "start": "npm run start --workspace backend"
+    "start": "node server.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
