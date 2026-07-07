@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="max-w-sm">
           <Logo size="sm" light />
           <p className="mt-4 text-sm font-medium leading-6 text-white/78">{company.description}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-5 sm:gap-3 sm:justify-start">
             <SocialIconRow />
           </div>
         </div>

@@ -20,7 +20,7 @@ export default function LanguageSwitch() {
         {active.short}
       </button>
       {open && (
-        <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-xl border border-bluebrand/10 bg-white shadow-industrial sm:left-auto sm:min-w-36">
+        <div className="mt-2 overflow-hidden rounded-xl border border-bluebrand/10 bg-white shadow-industrial sm:absolute sm:left-auto sm:top-12 sm:min-w-36">
           {languages.map((item) => (
             <button
               className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-black text-bluebrand transition hover:bg-softmint hover:text-accentred"
