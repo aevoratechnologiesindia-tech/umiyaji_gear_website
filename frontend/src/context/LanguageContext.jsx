@@ -74,7 +74,7 @@ const rawContent = {
     subtitle2: 'Gearbox Repairing & Fitting'
   },
   home: {
-    heroKicker: 'Rajkot Gear Manufacturer',
+    heroKicker: 'Serving Gearbox Service Across Saurashtra',
     loadingGearbox: 'Loading gearbox...',
     stats: ['Custom gear manufacturing', 'Repair and fitting support', 'Rajkot industrial workshop'],
     excellenceEyebrow: 'Industrial Excellence',

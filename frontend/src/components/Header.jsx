@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Download, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
+import { Download, Mail, Menu, Phone, ShieldCheck, X } from 'lucide-react';
 import LanguageSwitch from './LanguageSwitch.jsx';
 import Logo from './Logo.jsx';
+import { SocialIconRow } from './SocialLinks.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const navPaths = [
@@ -18,20 +19,30 @@ export default function Header() {
   const { content } = useLanguage();
   const navItems = navPaths.map((item) => ({ to: item.to, label: content.nav[item.labelIndex] }));
   const companyEmail = 'sales.umiyajigears@gmail.com';
+  const isoCertificateHref = '/pdf/ISO%209001_UMIYAJI%20GEAR%20CHAKKAR.pdf';
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/80 bg-white/96 shadow-[0_12px_34px_rgba(37,43,139,0.09)] backdrop-blur-2xl">
       <div className="hidden border-b border-bluebrand/10 bg-bluebrand text-white lg:block">
-        <div className="container-industrial flex h-8 items-center justify-between gap-6 text-[11px] font-black uppercase tracking-[0.10em]">
-          <div className="flex items-center gap-5">
-            <span className="inline-flex items-center gap-2"><Phone size={14} /> {content.header.sales}: +91 94294 00690</span>
-            <span className="inline-flex items-center gap-2"><Phone size={14} /> {content.header.support}: +91 98251 55937</span>
+        <div className="container-industrial flex min-h-10 items-center justify-between gap-3 py-1.5 text-[10px] font-black uppercase leading-4 tracking-[0.08em] xl:text-[11px]">
+          <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+            <span className="inline-flex items-center gap-1.5"><Phone size={14} className="shrink-0" /> {content.header.sales}: +91 94294 00690</span>
+            <span className="inline-flex items-center gap-1.5"><Phone size={14} className="shrink-0" /> {content.header.support}: +91 98251 55937</span>
           </div>
-          <div className="flex items-center gap-5">
-            <a className="inline-flex items-center gap-2 text-mint transition hover:text-white" href={`mailto:${companyEmail}`}>
-              <Mail size={14} /> {companyEmail}
+          <div className="flex min-w-0 items-center justify-end gap-2">
+            <a className="inline-flex min-w-0 items-center gap-1.5 text-mint transition hover:text-white" href={`mailto:${companyEmail}`}>
+              <Mail size={14} className="shrink-0" /> <span className="truncate">{companyEmail}</span>
             </a>
-            <span className="inline-flex items-center gap-2 text-mint"><MapPin size={14} /> {content.header.tagline}</span>
+            <a
+              className="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-md border border-geargreen bg-geargreen/20 px-2 text-[10px] text-mint shadow-[0_0_0_1px_rgba(30,155,99,0.28),0_8px_18px_rgba(30,155,99,0.20)] transition hover:border-mint hover:bg-geargreen hover:text-white"
+              href={isoCertificateHref}
+              rel="noreferrer"
+              target="_blank"
+              title="View ISO 9001 certificate"
+            >
+              <ShieldCheck size={13} /> ISO 9001
+            </a>
+            <SocialIconRow compact />
           </div>
         </div>
       </div>
@@ -62,11 +73,15 @@ export default function Header() {
               {item.label}
             </NavLink>
           ))}
-          <div className="grid gap-3 border-t border-bluebrand/10 pt-3 sm:grid-cols-[auto_1fr] lg:flex lg:flex-wrap lg:items-center lg:border-0 lg:pt-0">
+          <div className="grid gap-3 border-t border-bluebrand/10 pt-3 sm:grid-cols-[auto_auto_1fr] lg:flex lg:flex-wrap lg:items-center lg:border-0 lg:pt-0">
             <LanguageSwitch />
+            <a className="btn-header-control w-full sm:w-auto lg:hidden" href={isoCertificateHref} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+              <ShieldCheck size={17} /> ISO 9001
+            </a>
             <a className="btn-quote-header w-full sm:w-auto" href="/umiyaji-gear-chakkar.pdf" download="UMIYAJI GEAR CHHKKAR.pdf" onClick={() => setOpen(false)}>
               <Download size={17} /> {content.common.getQuote}
             </a>
+            <SocialIconRow compact className="rounded-xl bg-bluebrand p-2 sm:col-span-3 lg:hidden" />
           </div>
         </nav>
       </div>

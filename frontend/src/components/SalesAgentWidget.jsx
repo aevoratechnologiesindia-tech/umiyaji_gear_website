@@ -240,7 +240,7 @@ export default function SalesAgentWidget() {
   }, []);
 
   return (
-    <aside className="fixed bottom-20 right-1 z-40 w-auto origin-bottom-right scale-75 sm:bottom-24 sm:right-6 sm:w-[min(340px,calc(100vw-24px))] sm:scale-100" aria-label="Gearbox service voice assistant">
+    <aside className="fixed bottom-20 right-1 z-30 w-auto origin-bottom-right scale-75 sm:bottom-24 sm:right-6 sm:w-[min(340px,calc(100vw-24px))] sm:scale-100" aria-label="Gearbox service voice assistant">
       <div className="flex items-end justify-end gap-2">
         {(isSpeaking || needsTap) && (
           <div className="mb-3 hidden max-w-[190px] rounded-xl border border-white/80 bg-white/95 px-3 py-2 text-right shadow-premium backdrop-blur sm:block">

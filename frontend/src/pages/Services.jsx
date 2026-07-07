@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 
 const API_BASE = import.meta.env.VITE_API_BASE || '';
+const isoCertificateHref = '/pdf/ISO%209001_UMIYAJI%20GEAR%20CHAKKAR.pdf';
+const isoCertificateImage = '/images/certificates/iso-9001-umiyaji-gear-chakkar.png';
 const empty = { name: '', company: '', phone: '', location: '', gearboxType: '', message: '', urgency: 'normal' };
 const serviceImages = [
   '/images/services/gearbox-repairing-premium.webp',
@@ -140,6 +142,66 @@ export default function Services() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="relative z-[60] overflow-hidden border-y-[6px] border-geargreen bg-[#063f2b] py-16 text-white md:py-20">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(30,155,99,0.96),rgba(6,63,43,0.98)_44%,rgba(16,28,98,0.92)),linear-gradient(90deg,rgba(255,255,255,0.09)_1px,transparent_1px),linear-gradient(0deg,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[length:auto,42px_42px,42px_42px]" />
+        <div className="absolute inset-x-0 top-0 h-1 bg-mint" />
+
+        <div className="container-industrial relative grid items-center gap-9 lg:grid-cols-[0.78fr_1.22fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="inline-flex items-center gap-2 rounded-lg border border-mint/60 bg-geargreen px-3 py-2 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_16px_36px_rgba(0,0,0,0.22)]">
+              <ShieldCheck size={17} /> ISO Certificate
+            </p>
+            <h2 className="mt-6 max-w-xl text-4xl font-black uppercase leading-[0.95] text-white md:text-6xl">
+              ISO 9001:2015 <span className="text-mint">Certified</span>
+            </h2>
+            <p className="mt-5 max-w-xl text-base font-semibold leading-8 text-white/82">
+              Quality Management System certificate for Umiyaji Gear Chakkar manufacturing and gearbox service work.
+            </p>
+            <div className="mt-6 grid max-w-xl gap-3 sm:grid-cols-3">
+              {['Certified', 'Verified PDF', 'Quality System'].map((item) => (
+                <span className="rounded-lg border border-mint/35 bg-white/10 px-3 py-3 text-center text-xs font-black uppercase tracking-[0.08em] text-mint shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]" key={item}>
+                  {item}
+                </span>
+              ))}
+            </div>
+            <a
+              className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-mint bg-mint px-6 font-black uppercase text-bluebrand shadow-[0_18px_38px_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:bg-white"
+              href={isoCertificateHref}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <ShieldCheck size={18} /> View ISO Certificate
+            </a>
+          </motion.div>
+
+          <motion.a
+            className="group relative z-50 block w-fit max-w-full justify-self-center overflow-visible rounded-lg border-4 border-mint bg-white p-3 shadow-[0_34px_95px_rgba(0,0,0,0.34),0_0_0_10px_rgba(183,227,212,0.20)] transition hover:-translate-y-1 hover:shadow-[0_40px_110px_rgba(0,0,0,0.40),0_0_0_12px_rgba(183,227,212,0.28)] lg:mr-20 lg:justify-self-end"
+            href={isoCertificateHref}
+            initial={{ opacity: 0, y: 24 }}
+            rel="noreferrer"
+            target="_blank"
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+          >
+            <span className="absolute -left-1 -top-5 rounded-lg border border-mint bg-geargreen px-4 py-2 text-xs font-black uppercase tracking-[0.14em] text-white shadow-[0_14px_28px_rgba(0,0,0,0.24)]">
+              Official ISO 9001
+            </span>
+            <img
+              alt="ISO 9001:2015 certificate for Umiyaji Gear Chakkar"
+              className="h-auto max-h-[660px] max-w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.01]"
+              loading="lazy"
+              src={isoCertificateImage}
+            />
+          </motion.a>
         </div>
       </section>
 
