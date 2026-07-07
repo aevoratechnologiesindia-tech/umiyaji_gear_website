@@ -81,7 +81,7 @@ export default function Header() {
             <a className="btn-quote-header w-full sm:w-auto" href="/umiyaji-gear-chakkar.pdf" download="UMIYAJI GEAR CHHKKAR.pdf" onClick={() => setOpen(false)}>
               <Download size={17} /> {content.common.getQuote}
             </a>
-            <SocialIconRow compact className="rounded-xl bg-bluebrand p-2 sm:col-span-3 lg:hidden" />
+            <SocialIconRow compact className="justify-center rounded-xl bg-bluebrand p-2 sm:col-span-3 lg:hidden" />
           </div>
         </nav>
       </div>
