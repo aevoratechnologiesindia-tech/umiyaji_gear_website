@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(80,105,255,0.22),transparent_32%),radial-gradient(circle_at_82%_18%,rgba(32,61,170,0.34),transparent_35%),linear-gradient(135deg,#101c62,#142273_48%,#0f1a58)]" />
 
       <div className="container-industrial relative grid gap-7 py-8 md:py-9 lg:grid-cols-[1.05fr_0.75fr_0.95fr_1.3fr] lg:gap-8">
-        <div className="max-w-sm">
+        <div className="mx-auto max-w-sm lg:mx-0">
           <Logo size="sm" light />
           <p className="mt-4 text-sm font-medium leading-6 text-white/78">{company.description}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-5 sm:gap-3 sm:justify-start">
