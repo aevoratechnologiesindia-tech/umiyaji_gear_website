@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_URL = 'https://umiyajigearchakkar.com';
+const SITE_URL = 'https://umiyajigear.in';
 
 const pages = {
   '/': {
