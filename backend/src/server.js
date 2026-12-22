@@ -24,13 +24,20 @@ const storeMap = {
 const app = express();
 const PORT = process.env.PORT || 5000;
 const leadRecipient = process.env.LEAD_TO_EMAIL || 'sales.umiyajigears@gmail.com';
-const publicFormOrigin = process.env.PUBLIC_FORM_ORIGIN || 'https://umiyajigearchakkar.com';
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,http://localhost:5174')
+const publicFormOrigin = process.env.PUBLIC_FORM_ORIGIN || 'https://umiyajigear.in';
+const defaultOrigins = [
+  'https://umiyajigear.in',
+  'https://www.umiyajigear.in',
+  'http://localhost:5173',
+  'http://localhost:5174'
+];
+const envOrigins = (process.env.CLIENT_ORIGIN || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultOrigins, ...envOrigins]));
 
-app.use(cors({
+app.use('/api', cors({
   origin(origin, callback) {
     if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
     return callback(new Error('Not allowed by CORS'));
