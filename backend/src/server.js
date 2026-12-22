@@ -264,9 +264,18 @@ app.post('/api/product-inquiries', validateInquiry, async (req, res, next) => {
   }
 });
 
-app.use(express.static(frontendDist));
+app.use(express.static(frontendDist, {
+  maxAge: '1y',
+  immutable: true,
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+}));
 
 app.get(/^\/(?!api\/).*/, (req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
