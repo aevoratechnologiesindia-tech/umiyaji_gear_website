@@ -23,7 +23,7 @@ export default function App() {
       <Header />
       <main>
         <Suspense fallback={<div className="min-h-[60vh] bg-softmint/40" />}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<PageTransition><Home /></PageTransition>} />
               <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
