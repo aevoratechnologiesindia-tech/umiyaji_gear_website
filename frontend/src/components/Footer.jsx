@@ -19,6 +19,7 @@ export default function Footer() {
     ...content.company,
     phones: [
       { name: content.header.sales, number: '+91 94294 00690', whatsapp: '919429400690' },
+      { name: content.header.sales, number: '+91 95376 55937', whatsapp: '919537655937' },
       { name: content.header.support, number: '+91 98251 55937', whatsapp: '919825155937' }
     ],
     address: '4 - Gulabwdi, Opp. Giriraj Enterprise, Umakant Pandit Udhyognagar, Mavdi Plot, Rajkot - 360004.'
@@ -86,7 +87,7 @@ export default function Footer() {
             <a
               className="mb-3.5 flex gap-3 text-sm font-medium leading-6 text-white/82 transition hover:text-mint"
               href={`https://wa.me/${phone.whatsapp}`}
-              key={phone.name}
+              key={phone.whatsapp}
               rel="noreferrer"
               target="_blank"
             >

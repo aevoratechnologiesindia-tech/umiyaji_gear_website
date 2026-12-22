@@ -6,6 +6,8 @@ const API_BASE = import.meta.env.VITE_API_BASE || '';
 const empty = { name: '', phone: '', company: '', location: '', requirementType: '', subject: '', message: '' };
 const salesPhone = '+91 94294 00690';
 const salesPhoneHref = 'tel:+919429400690';
+const salesPhone2 = '+91 95376 55937';
+const salesPhone2Href = 'tel:+919537655937';
 const supportPhone = '+91 98251 55937';
 const workshopAddress = '4 - Gulabwdi, Opp. Giriraj Enterprise, Umakant Pandit Udhyognagar, Mavdi Plot, Rajkot - 360004';
 const mapQuery = encodeURIComponent('22.2754536,70.7884674');
@@ -119,9 +121,14 @@ export default function Contact() {
                 {content.contact.title}
               </h1>
             </div>
-            <a className="btn-primary w-fit" href={salesPhoneHref}>
-              <Phone size={18} /> {content.header.sales}: {salesPhone}
-            </a>
+            <div className="flex flex-wrap gap-2">
+              <a className="btn-primary w-fit" href={salesPhoneHref}>
+                <Phone size={18} /> {content.header.sales}: {salesPhone}
+              </a>
+              <a className="btn-primary w-fit" href={salesPhone2Href}>
+                <Phone size={18} /> {content.header.sales}: {salesPhone2}
+              </a>
+            </div>
           </div>
 
           <div className="mx-auto max-w-5xl">
@@ -134,10 +141,14 @@ export default function Contact() {
                 <p className="max-w-md text-sm font-bold leading-6 text-steel">{content.contact.inquiryText}</p>
               </div>
 
-              <div className="mt-5 grid gap-2 rounded-xl border border-bluebrand/10 bg-softmint/45 p-2 md:grid-cols-3">
+              <div className="mt-5 grid gap-2 rounded-xl border border-bluebrand/10 bg-softmint/45 p-2 md:grid-cols-2 lg:grid-cols-4">
                 <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={salesPhoneHref}>
                   <Phone className="text-geargreen" size={17} />
                   {content.header.sales} {salesPhone}
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={salesPhone2Href}>
+                  <Phone className="text-geargreen" size={17} />
+                  {content.header.sales} {salesPhone2}
                 </a>
                 <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand">
                   <Phone className="text-geargreen" size={17} />

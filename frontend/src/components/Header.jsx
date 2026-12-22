@@ -26,7 +26,7 @@ export default function Header() {
       <div className="hidden border-b border-bluebrand/10 bg-bluebrand text-white lg:block">
         <div className="container-industrial flex min-h-10 items-center justify-between gap-3 py-1.5 text-[10px] font-black uppercase leading-4 tracking-[0.08em] xl:text-[11px]">
           <div className="flex shrink-0 items-center gap-3 whitespace-nowrap">
-            <span className="inline-flex items-center gap-1.5"><Phone size={14} className="shrink-0" /> {content.header.sales}: +91 94294 00690</span>
+            <span className="inline-flex items-center gap-1.5"><Phone size={14} className="shrink-0" /> {content.header.sales}: +91 94294 00690 / +91 95376 55937</span>
             <span className="inline-flex items-center gap-1.5"><Phone size={14} className="shrink-0" /> {content.header.support}: +91 98251 55937</span>
           </div>
           <div className="flex min-w-0 items-center justify-end gap-2">
