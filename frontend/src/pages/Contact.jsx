@@ -142,20 +142,20 @@ export default function Contact() {
               </div>
 
               <div className="mt-5 grid gap-2 rounded-xl border border-bluebrand/10 bg-softmint/45 p-2 md:grid-cols-2 lg:grid-cols-4">
-                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={salesPhoneHref}>
-                  <Phone className="text-geargreen" size={17} />
+                <a className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-[12px] font-black uppercase text-bluebrand transition hover:text-accentred xl:text-[13px]" href={salesPhoneHref}>
+                  <Phone className="shrink-0 text-geargreen" size={16} />
                   {content.header.sales} {salesPhone}
                 </a>
-                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={salesPhone2Href}>
-                  <Phone className="text-geargreen" size={17} />
+                <a className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-[12px] font-black uppercase text-bluebrand transition hover:text-accentred xl:text-[13px]" href={salesPhone2Href}>
+                  <Phone className="shrink-0 text-geargreen" size={16} />
                   {content.header.sales} {salesPhone2}
                 </a>
-                <div className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand">
-                  <Phone className="text-geargreen" size={17} />
+                <a className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-[12px] font-black uppercase text-bluebrand transition hover:text-accentred xl:text-[13px]" href="tel:+919825155937">
+                  <Phone className="shrink-0 text-geargreen" size={16} />
                   {content.header.support} {supportPhone}
-                </div>
-                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-white px-3 text-sm font-black uppercase text-bluebrand transition hover:text-accentred" href={whatsappPhoto} target="_blank" rel="noreferrer">
-                  <MessageCircle className="text-geargreen" size={17} />
+                </a>
+                <a className="inline-flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-2.5 text-[12px] font-black uppercase text-bluebrand transition hover:text-accentred xl:text-[13px]" href={whatsappPhoto} target="_blank" rel="noreferrer">
+                  <MessageCircle className="shrink-0 text-geargreen" size={16} />
                   {content.contact.whatsappPhoto}
                 </a>
               </div>
