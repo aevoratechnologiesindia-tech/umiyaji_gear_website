@@ -269,13 +269,13 @@ app.use(express.static(frontendDist, {
   immutable: true,
   setHeaders(res, filePath) {
     if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     }
   }
 }));
 
 app.get(/^\/(?!api\/).*/, (req, res) => {
-  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   res.sendFile(path.join(frontendDist, 'index.html'));
 });
 
